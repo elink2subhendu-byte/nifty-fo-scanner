@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: nifty-fo-scanner
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --timeout 120
+    envVars:
+      - key: ALICE_USER_ID
+        sync: false        # You fill this in Render dashboard
+      - key: ALICE_API_KEY
+        sync: false        # You fill this in Render dashboard
+      - key: APP_SECRET
+        sync: false        # Your private password for the app
+      - key: PORT
+        value: 10000
